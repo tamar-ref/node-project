@@ -1,9 +1,11 @@
 const express = require("express");
-const bookRouter = require('./bookRouter')
+const bookRouter = require('./bookRouter');
+const logger = require("./logger");
 
 const app = express();
 app.use(express.json());
 
+app.use(logger)
 app.use('/books', bookRouter);
 
 const PORT = 3000;
